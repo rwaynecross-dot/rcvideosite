@@ -2,7 +2,75 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, app, SOCIAL } from '../consts';
+
+// "Can I build here?" screening results for the sample parcel.
+const checks = [
+	{ status: 'bad', name: 'Septic', verdict: 'Likely problem', src: 'USDA NRCS Soil Data Access (SSURGO) · Survey 2026-09-03, checked 2026-11-05' },
+	{ status: 'bad', name: 'Home site', verdict: 'Likely problem', src: 'USDA NRCS Soil Data Access (SSURGO); USDA Forest Service Wildfire Hazard Potential (2023) · Survey 2026-09-03, checked 2026-11-05' },
+	{ status: 'warn', name: 'Flood and wetlands', verdict: 'Check closer', src: 'FEMA National Flood Hazard Layer, effective maps; USFWS National Wetlands Inventory · FIRM panel 48001C0400D, effective 2010-02-03, retrieved 2026-11-07' },
+	{ status: 'ok', name: 'Slope and access', verdict: 'Looks fine', src: 'USGS 3DEP elevation; US Census TIGER roads · Checked 2026-11-05' },
+	{ status: 'warn', name: 'Internet', verdict: 'Check closer', src: 'FCC National Broadband Map, fixed broadband availability · Data as of 2026-06-30, FCC release 2026-10-24' },
+	{ status: 'ok', name: 'Public land nearby', verdict: 'Looks fine', src: 'USGS Protected Areas Database of the United States (PAD-US) · Checked 2026-11-06' },
+	{ status: 'ok', name: 'USDA home loan', verdict: 'Looks fine', src: 'USDA Rural Development eligibility map, Single Family Housing · Checked 2026-11-06' },
+];
+const notChecked = 'Zoning, Perc test, Survey, Legal access, Title. Confirm these with the county, a licensed surveyor and a title company.';
+
+const parcelFacts = [
+	{ label: 'Acreage', value: '27.7 Acres' },
+	{ label: 'Owner', value: 'Owner of record shown in the app' },
+	{ label: 'County value', value: 'Not on record' },
+	{ label: 'Dominant soil', value: 'Thenas fine sandy loam (35.7% of mapped soil)', src: 'USDA SSURGO · measured 2026-11-05' },
+	{
+		label: 'Flood coverage',
+		value: 'Zone A: High risk flood area. Federally backed mortgages usually require flood insurance here. Zone X (unshaded): Minimal flood risk. A: about 29.1% of parcel. X: about 70.9% of parcel. About 29.1% of the parcel in mapped high-risk zones. FIRM panel 48001C0400D, effective 2010-02-03, retrieved 2026-11-07.',
+		src: 'FEMA National Flood Hazard Layer, effective maps · checked 2026-11-07',
+	},
+	{ label: 'Average slope', value: '4.9% average', src: 'USGS 3DEP · measured 2026-11-05' },
+	{ label: 'Public road frontage', value: 'About 752 ft near mapped roads (estimate)', src: 'US Census TIGER road lines · measured 2026-11-05' },
+];
+
+const features = [
+	{
+		title: 'Find the land',
+		items: [
+			['Property lines & owners', 'Boundaries, acreage, parcel IDs and owner names where available.'],
+			['Search anything', 'Type a county, town, street address or owner name and jump right to it.'],
+			['Find the way in', 'Check road names and cross streets over satellite before planning a visit.'],
+			['Check the size and frontage', 'Measure distance, frontage and acreage before comparing parcels. Measurements are not a survey.'],
+		],
+	},
+	{
+		title: 'Understand the ground',
+		items: [
+			['Flood & wetlands', 'Available flood and wetland mapping, with gaps clearly identified.'],
+			['Soils & timber', 'Soil types, farm ratings and how fast trees grow on that ground.'],
+			['Elevation & 3D', 'Contours, slope and a 3D view you can spin around.'],
+			['Roads, power & water', 'Nearby power lines, wells, groundwater depth and creeks.'],
+		],
+	},
+	{
+		title: 'Make the deal',
+		items: [
+			['Sale comparables', 'Recorded nearby sales with price per acre, where counties publish them.'],
+			['Price range', "A price range from similar nearby sales when enough are on record, plus the county's own value."],
+			['Title search', 'Deed, lien and tax record links for the right county office.'],
+			['AI land report', 'A plain English due diligence report on that parcel, with every source listed.'],
+		],
+	},
+];
+
+const extras = [
+	'Past aerial photos back to 2014',
+	'Historic topo maps back to the 1890s',
+	'Earthquake & landslide risk',
+	'Closing checklist for your purchase',
+	'Save properties & share custom maps',
+	'Area price trends',
+];
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 ---
 
 <!doctype html>
@@ -13,38 +81,465 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<!-- ============ HERO ============ -->
+			<section class="hero">
+				<img class="hero-bg" src="/images/hero-land.jpg" alt="" fetchpriority="high" />
+				<div class="container">
+					<p class="hero-badge">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+						Landwise · Flood, soil, slope and internet checks in all 50 states
+					</p>
+					<h1>Research the land. Know every acre. Check it before you offer.</h1>
+					<p class="hero-sub">Find land. Research it. Know what it's worth.</p>
+
+					<div class="mode-toggle" role="group" aria-label="Search for">
+						<button type="button" data-mode="land" aria-pressed="true">Land</button>
+						<button type="button" data-mode="homes" aria-pressed="false">Homes</button>
+					</div>
+					<form class="search-bar" id="search" action={app('/map')} method="get" role="search">
+						<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+						<input name="q" type="search" autocomplete="off" placeholder="Search any property address, town, or county..." aria-label="Search any property address, town, or county" />
+						<button type="submit" class="btn btn-accent">
+							<span id="search-label">Search <span class="label-long">Land</span></span>
+							<Fragment set:html={arrow} />
+						</button>
+					</form>
+					<p class="hero-note">Free parcel lookup. No credit card. <a href={app('/coverage')}>Check coverage</a></p>
+					<a class="hero-homecheck" href={app('/home-check')}>Buying a house? Run a free Home Check.</a>
+					<div class="hero-ctas">
+						<a class="btn btn-primary" href={app('/map')}>Check a Property</a>
+						<a class="btn btn-cream" href={app('/sample-report')}>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+							View Sample Report
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ SAMPLE REPORT PREVIEW ============ -->
+			<section class="section">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<p class="eyebrow-plain">Sample report preview</p>
+							<h2>Can I build here? See a rural Texas parcel checked.</h2>
+						</div>
+						<a class="btn btn-primary" href={app('/sample-report')}>View sample report <Fragment set:html={arrow} /></a>
+					</div>
+
+					<div class="preview-wrap" data-tabs>
+						<div class="tabs" role="tablist">
+							<button role="tab" aria-selected="true" data-tab="build">Can I build here?</button>
+							<button role="tab" aria-selected="false" data-tab="map">Map</button>
+							<button role="tab" aria-selected="false" data-tab="soil">Soil</button>
+							<button role="tab" aria-selected="false" data-tab="owner">Owner</button>
+							<button role="tab" aria-selected="false" data-tab="value">Value</button>
+						</div>
+
+						<div class="panel" role="tabpanel" data-panel="build">
+							<h3>Can I build here?</h3>
+							<p class="small muted" style="margin-top:4px">A screening check from government data. It is not a buildability determination.</p>
+							<ul class="checklist">
+								{checks.map((c) => (
+									<li>
+										<span class={`dot dot-${c.status}`} />
+										<div>
+											<p class="check-title">{c.name} <span>· {c.verdict}</span></p>
+											<p class="check-src">{c.src}</p>
+										</div>
+									</li>
+								))}
+								<li>
+									<span class="dot dot-none" />
+									<div>
+										<p class="check-title">Not checked</p>
+										<p class="small muted" style="margin-top:4px">{notChecked}</p>
+									</div>
+								</li>
+							</ul>
+							<p class="lock-note"><Fragment set:html={lock} /> Full reports and Pro show the measured details. <a href={app('/pricing')}>See pricing</a></p>
+						</div>
+						<div class="panel" role="tabpanel" data-panel="map" hidden>
+							<h3>923 AN County Road 2233</h3>
+							<p class="small muted" style="margin-top:4px">APN 852077.000 · Anderson, TX · 27.7 acres</p>
+							<p style="margin-top:12px">See the parcel outline over satellite, soils, contours, FEMA flood zones and wetlands on the free map.</p>
+							<p style="margin-top:16px"><a class="btn btn-outline btn-sm" href={app('/sample-map')}>Explore the free map</a></p>
+						</div>
+						<div class="panel" role="tabpanel" data-panel="soil" hidden>
+							<h3>Soil</h3>
+							<dl class="fact-list">
+								<div><dt>Dominant soil</dt><dd>Thenas fine sandy loam (35.7% of mapped soil)<p class="src">USDA SSURGO · measured 2026-11-05</p></dd></div>
+								<div><dt>Septic</dt><dd>Likely problem<p class="src">USDA NRCS Soil Data Access (SSURGO) · Survey 2026-09-03, checked 2026-11-05</p></dd></div>
+							</dl>
+						</div>
+						<div class="panel" role="tabpanel" data-panel="owner" hidden>
+							<h3>Owner</h3>
+							<dl class="fact-list">
+								<div><dt>Owner</dt><dd>Owner of record shown in the app</dd></div>
+								<div><dt>Parcel</dt><dd>APN 852077.000 · Anderson County, TX</dd></div>
+							</dl>
+						</div>
+						<div class="panel" role="tabpanel" data-panel="value" hidden>
+							<h3>Value</h3>
+							<dl class="fact-list">
+								<div><dt>Assessed value (tax figure)</dt><dd>Not on record</dd></div>
+								<div><dt>Price range</dt><dd>Not enough similar sales for a price range.</dd></div>
+							</dl>
+						</div>
+					</div>
+					<p class="source-note">
+						Source: Texas Geographic Information Office (TxGIO) / Anderson County Appraisal District · Dataset date: Not on record ·
+						<a href="https://geographic.texas.gov/" rel="noopener">Source terms</a>. The same parcel appears in the homepage preview and sample report. Missing facts are not filled in.
+					</p>
+				</div>
+			</section>
+
+			<!-- ============ MAP + PARCEL ============ -->
+			<section class="section section-card bordered-top">
+				<div class="container">
+					<div class="section-head">
+						<div>
+							<p class="eyebrow">The land, not the guesswork</p>
+							<h2>A real parcel. A clearer picture.</h2>
+						</div>
+						<a class="link-arrow" href={app('/sample-map')}>Explore the free map <Fragment set:html={arrow} /></a>
+					</div>
+
+					<div class="mapcard">
+						<div class="map-col">
+							<div class="layer-bar" role="group" aria-label="Map layers">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg>
+								<button class="chip" type="button" data-layer="soil" aria-pressed="false">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+									Soil Survey (USDA)
+								</button>
+								<button class="chip" type="button" data-layer="topo" aria-pressed="false">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+									Topography / Contours (USGS)
+								</button>
+								<button class="chip" type="button" data-layer="flood" aria-pressed="false">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+									Flood Risk (FEMA)
+								</button>
+								<button class="chip" type="button" data-layer="wet" aria-pressed="false">
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 16.3c2.2 0 4-1.8 4-4 0-1.2-.6-2.3-1.8-3.3S7.2 6.5 7 5.3c-.3 1.2-1 2.5-2.2 3.5S3 11.1 3 12.3c0 2.2 1.8 4 4 4zM12.6 6.6A11 11 0 0 0 14 3c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 0 1-12 4.9"/></svg>
+									Wetlands (NWI)
+								</button>
+							</div>
+							<div class="map-view">
+								<svg class="parcel" viewBox="0 0 780 500" preserveAspectRatio="xMidYMid slice" aria-label="Parcel outline for 923 AN County Road 2233">
+									<!-- field texture -->
+									<g opacity="0.35" stroke="oklch(80% 0.05 100)" stroke-width="1" fill="none">
+										<path d="M0 120 L780 60 M0 380 L780 330 M220 0 L170 500 M560 0 L640 500" />
+									</g>
+									<path d="M-20 360 C 120 330, 220 420, 360 380 S 640 300, 800 340" stroke="oklch(45% 0.05 230)" stroke-width="5" fill="none" opacity="0.6" />
+									<!-- layer overlays -->
+									<g class="overlay" data-overlay="soil">
+										<path d="M180 262 L300 230 L330 304 L178 305 Z" fill="oklch(70% 0.12 60 / 0.55)" />
+										<path d="M300 230 L420 197 L480 238 L420 304 L330 304 Z" fill="oklch(65% 0.1 30 / 0.5)" />
+										<path d="M480 238 L601 302 L420 304 Z" fill="oklch(75% 0.1 100 / 0.55)" />
+									</g>
+									<g class="overlay" data-overlay="topo" fill="none" stroke="oklch(75% 0.09 60)" stroke-width="1.4">
+										<path d="M60 140 C 200 100, 380 120, 720 90" />
+										<path d="M40 200 C 220 160, 400 190, 740 150" />
+										<path d="M30 260 C 220 220, 420 250, 760 220" />
+										<path d="M20 320 C 240 290, 440 310, 760 290" />
+										<path d="M20 390 C 260 360, 460 380, 760 360" />
+										<path d="M20 450 C 260 430, 460 440, 760 430" />
+									</g>
+									<g class="overlay" data-overlay="flood">
+										<path d="M178 305 L190 270 L300 248 L400 290 L430 305 Z" fill="oklch(65% 0.14 235 / 0.55)" />
+										<path d="M-20 380 C 120 350, 220 440, 360 400 S 640 320, 800 360 L800 420 C 640 380, 500 470, 360 440 S 120 400, -20 430 Z" fill="oklch(65% 0.14 235 / 0.4)" />
+									</g>
+									<g class="overlay" data-overlay="wet">
+										<path d="M200 300 C 230 280, 270 290, 290 303 Z" fill="oklch(65% 0.13 170 / 0.7)" />
+										<ellipse cx="470" cy="395" rx="60" ry="18" fill="oklch(65% 0.13 170 / 0.6)" />
+									</g>
+									<!-- parcel -->
+									<path d="M180 262 L420 197 L601 302 L178 305 Z" fill="oklch(97% 0.015 85 / 0.18)" stroke="oklch(97% 0.03 85)" stroke-width="3" stroke-linejoin="round" />
+								</svg>
+								<div class="map-zoom" aria-hidden="true"><span>+</span><span>&minus;</span></div>
+								<a class="btn btn-accent map-cta" href={app('/sample-map')}>Open the live map <Fragment set:html={arrow} /></a>
+								<div class="map-attr">Illustration · Imagery and parcels in the live map</div>
+							</div>
+						</div>
+
+						<aside class="parcel-col">
+							<p class="parcel-tag">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+								Parcel preview
+							</p>
+							<div>
+								<h3>923 AN County Road 2233</h3>
+								<p class="small muted" style="margin-top:6px">APN 852077.000 · Anderson, TX</p>
+							</div>
+							<dl class="fact-list">
+								{parcelFacts.map((f) => (
+									<div>
+										<dt>{f.label}</dt>
+										<dd>{f.value}{f.src && <p class="src">{f.src}</p>}</dd>
+									</div>
+								))}
+							</dl>
+							<p class="small muted">Mapped-road frontage is estimated within 15 metres of Census road lines. It does not confirm public ownership, legal access, a survey or buildability.</p>
+							<a class="btn btn-outline btn-block" href={app('/sample-report/before-you-buy')}>See the full sample report</a>
+							<a class="btn btn-primary btn-block" href={app('/sample-report/before-you-buy')}>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+								Save &amp; Export PDF
+							</a>
+							<p class="xsmall muted">
+								Source: Texas Geographic Information Office (TxGIO) / Anderson County Appraisal District · Data date: retrieved 2026-10-13 (county publishes no revision date) ·
+								<a class="underline" href="https://geographic.texas.gov/" rel="noopener">Source terms</a>
+							</p>
+						</aside>
+					</div>
+					<p class="source-note">Sample outline from TxGIO and Anderson County Appraisal District. Environmental measurements are not verified for this sample. Missing results never mean low risk. Not a survey or confirmation of buildability.</p>
+				</div>
+			</section>
+
+			<!-- ============ STATS ============ -->
+			<section class="section section-card bordered-y" style="padding:32px 0 40px">
+				<div class="container">
+					<p class="stats-intro">Flood, soil, slope and internet checks in all 50 states. Parcel lines in 31 states.</p>
+					<div class="stats">
+						<div><p class="stat-num">50</p><p class="stat-label">states with flood, soil, slope and internet checks</p></div>
+						<div><p class="stat-num">31</p><p class="stat-label">states with parcel lines</p></div>
+						<div><p class="stat-num">1890s</p><p class="stat-label">oldest topo maps</p></div>
+						<div><p class="stat-num">$24</p><p class="stat-label">for a full report on one property</p></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ HOW IT WORKS ============ -->
+			<section class="section-lg section-alt">
+				<div class="container">
+					<div class="how">
+						<div class="how-img">
+							<img src="/images/home-map.jpg" alt="The Landwise map: a parcel selected over satellite imagery with its owner, acreage and value records in a side panel" loading="lazy" width="1440" height="1008" />
+						</div>
+						<div>
+							<p class="eyebrow">How it works</p>
+							<h2>From a dot on the map to a confident offer.</h2>
+							<ol class="steps">
+								<li><span class="step-num">01</span><div><h3>Search</h3><p>Type a county, town or address, or just pan the map.</p></div></li>
+								<li><span class="step-num">02</span><div><h3>Click a parcel</h3><p>See owner, acres, flood, soils, roads and more in one panel.</p></div></li>
+								<li><span class="step-num">03</span><div><h3>Research &amp; save</h3><p>Get a printable summary of what's known, what's missing and what to ask next. Save it to My land.</p></div></li>
+							</ol>
+						</div>
+					</div>
+
+					<div class="offer">
+						<div>
+							<h2>Research before you make an offer.</h2>
+							<p>Check the parcel, compare nearby sales and spot the questions to ask before you make an offer.</p>
+							<a class="btn btn-outline" href={app('/auctions')}>Find Deals</a>
+						</div>
+						<div class="float-card">
+							<p class="small">Real rural parcel · sources shown</p>
+							<h3>923 AN County Road 2233</h3>
+							<p>27.7 acres · Parcel 852077.000</p>
+							<p class="small muted" style="margin-top:4px">Acreage computed from the county outline, not a survey.</p>
+							<dl class="fact-list" style="margin-top:12px">
+								<div><dt>Assessed value (tax figure)</dt><dd style="font-weight:400">Not on record</dd></div>
+								<div><dt>Price range</dt><dd style="font-weight:400">Not enough similar sales for a price range.</dd></div>
+							</dl>
+							<p class="small muted" style="margin:12px 0 16px">Texas Geographic Information Office (TxGIO) / Anderson County Appraisal District · Dataset date: Not on record</p>
+							<a class="btn btn-primary btn-sm" href={app('/sample-report/before-you-buy')}>View sample research</a>
+						</div>
+					</div>
+
+					<p class="callout">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>
+						<span><strong>Built for Deep Due Diligence:</strong> Landwise is a comprehensive land intelligence and parcel research tool, not an active MLS listing site. Check a parcel in seconds.</span>
+					</p>
+				</div>
+			</section>
+
+			<!-- ============ KEY INFORMATION ============ -->
+			<section class="section-lg section-alt key-info bordered-top">
+				<div class="container">
+					<h2>Key information for your land research.</h2>
+					<div class="bulk">
+						<h3>Narrow your parcel list before a site visit.</h3>
+						<p>Screen up to 25 parcels at a time for acreage, slope, mapped flood zones and soil productivity. Missing results are flagged, not treated as safe.</p>
+						<a class="btn btn-outline btn-sm" href={app('/bulk-screening')}>Open Bulk Parcel Screener</a>
+					</div>
+					<div class="features">
+						{features.map((col) => (
+							<div>
+								<h4>{col.title}</h4>
+								<dl>
+									{col.items.map(([t, d]) => (
+										<>
+											<dt>{t}</dt>
+											<dd>{d}</dd>
+										</>
+									))}
+								</dl>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ EXTRAS ============ -->
+			<section class="section-lg section-alt bordered-top">
+				<div class="container extras">
+					<div>
+						<h2>Plus these extras.</h2>
+						<p>Check property lines, soils and flood maps in one place instead of switching between county websites. See what's known about the parcel and what still needs checking.</p>
+					</div>
+					<div class="extras-grid">
+						{extras.map((e) => <div class="extra">✓ {e}</div>)}
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ COVERAGE ============ -->
+			<section class="section-lg section-card bordered-top coverage">
+				<div class="container">
+					<p class="eyebrow">Data coverage</p>
+					<h2>Flood, soil, slope and internet checks in all 50 states. Parcel lines in 31 states.</h2>
+					<p class="muted" style="margin-top:12px">Parcel details vary by county.</p>
+					<div class="coverage-grid">
+						<div class="coverage-card">
+							<h3>Nationwide</h3>
+							<p>Satellite, street and topo maps; address and county search; elevation and slope; soils; county deed and tax record links in all 50 states.</p>
+						</div>
+						<div class="coverage-card">
+							<h3>Near-nationwide</h3>
+							<p>FEMA flood zones (where mapped), wetlands, roads, power lines, wells and land cover. A single parcel can still show Unknown.</p>
+						</div>
+						<div class="coverage-card">
+							<h3>County- or state-dependent</h3>
+							<p>Parcel lines in 31 states. Property lines, owner names, assessed values and recorded sale prices vary by location and source. Comparable sales and value estimates need recorded sales. Every plan covers the same places.</p>
+						</div>
+					</div>
+					<a class="btn btn-ghost-dark btn-lg" href={app('/coverage')}>Check your state before you pay</a>
+				</div>
+			</section>
+
+			<!-- ============ AUCTIONS ============ -->
+			<section class="section-lg section-alt bordered-top">
+				<div class="container">
+					<div class="auction">
+						<div>
+							<p class="eyebrow">Find opportunities</p>
+							<h2>Land auctions and tax sales</h2>
+							<p>Discover public property-sale listings, then research the parcel with Landwise before you bid. Live listings from select counties and Arkansas state lands, plus official tax-sale links for every state.</p>
+						</div>
+						<a class="btn btn-accent btn-lg" href={app('/auctions')}>Explore auctions</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ TRUST ============ -->
+			<section class="section section-alt bordered-top trust" style="padding:56px 0 48px">
+				<div class="container">
+					<h2>Clear parcel research. A business you can contact.</h2>
+					<p>Landwise is operated by Gulf &amp; Ozark Property LLC. We show where the data comes from, what is missing and which counties are covered.</p>
+					<a class="btn btn-outline btn-sm" href={app('/about')}>About Landwise</a>
+					<div class="btn-row" style="margin-top:24px">
+						<a class="btn btn-outline btn-sm" href={SOCIAL.facebook} rel="noopener">Landwise on Facebook</a>
+						<a class="btn btn-outline btn-sm" href={SOCIAL.youtube} rel="noopener">Landwise on YouTube</a>
+						<a class="btn btn-outline btn-sm" href={SOCIAL.x} rel="noopener">Landwise on X</a>
+						<a class="btn btn-outline btn-sm" href={SOCIAL.instagram} rel="noopener">Landwise on Instagram</a>
+					</div>
+				</div>
+			</section>
+			<div class="section-card bordered-y">
+				<div class="container policy">
+					<p>Ask for a full refund within 30 days of a monthly plan payment. No reason needed.<br /><a href={app('/refund')}>Refund terms</a></p>
+					<p>We don't sell your personal data. <a href={app('/privacy')}>How we use your data</a></p>
+				</div>
+			</div>
+
+			<!-- ============ WHY ============ -->
+			<section class="section-lg section-alt why" style="padding:64px 0 72px">
+				<div class="container">
+					<h2>Why land buyers use Landwise</h2>
+					<div class="why-grid">
+						<div>
+							<h3>One property, $24. Every property, $39 a month.</h3>
+							<p>Acres Pro: $94.99 a month billed yearly or $124.99 billed monthly. Land id Pro: from $33.33 a month per user, billed yearly. Prices checked Nov 3, 2026. Plans and coverage differ. A Landwise report is $24 one time with recorded sale comps where available. Landwise Pro is $39 a month for unlimited reports.</p>
+							<p class="refs"><a href="https://www.acres.com/pricing" rel="noopener">Acres prices</a> · <a href="https://id.land/pricing" rel="noopener">Land id prices</a></p>
+							<a class="see" href={app('/pricing')}>See pricing</a>
+						</div>
+						<div>
+							<h3>Every number shows where it came from.</h3>
+							<p>The parcel card shows its source and the date we checked it. If something isn't on record, we say so.</p>
+						</div>
+						<div>
+							<h3>Ask Landwise about any parcel.</h3>
+							<p>Ask "Can I build a home here?" or "Who do I call next?" and get an answer built only from that parcel's records, with each source and date. Landwise Pro includes 300 questions a day.</p>
+						</div>
+						<div>
+							<h3>Look up a parcel free.</h3>
+							<p>No card and no sign up. See the owner, acres and assessed value before you pay a dime, wherever the county shares them. Free search allows up to 10 attempts per 10 minutes, shared by visitors on the same internet connection.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============ PRICING ============ -->
+			<section class="pricing">
+				<div class="container">
+					<h2>Pay for one property, or go Pro.</h2>
+					<div class="price-grid">
+						<div class="price-card">
+							<h3>One Property</h3>
+							<p class="price">$24 <small>one time</small></p>
+							<p>Full report and PDF for one parcel, yours to keep. Checking a few? Get 3 reports for $59.</p>
+						</div>
+						<div class="price-card">
+							<h3>Landwise Pro</h3>
+							<p class="price">$39<small>/month</small></p>
+							<p>For agents and investors: unlimited reports with your logo and contact info, saved lists, CSV export and priority support. Cancel anytime.</p>
+						</div>
+					</div>
+					<div class="btn-row">
+						<a class="btn btn-accent btn-lg" href={app('/map')}>Check a Property</a>
+						<a class="btn btn-ghost-light btn-lg" href={app('/pricing')}>See pricing</a>
+					</div>
+				</div>
+			</section>
 		</main>
 		<Footer />
+
+		<script>
+			// Land / Homes search toggle
+			const form = document.getElementById('search') as HTMLFormElement;
+			const label = document.getElementById('search-label')!;
+			const input = form.querySelector('input')!;
+			document.querySelectorAll<HTMLButtonElement>('.mode-toggle button').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const homes = btn.dataset.mode === 'homes';
+					document.querySelectorAll('.mode-toggle button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+					form.action = 'https://www.landwise-us.com' + (homes ? '/home-check' : '/map');
+					label.innerHTML = homes ? 'Check <span class="label-long">Home</span>' : 'Search <span class="label-long">Land</span>';
+					input.placeholder = homes ? 'Enter a home address...' : 'Search any property address, town, or county...';
+				});
+			});
+
+			// Sample report tabs
+			document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((wrap) => {
+				const tabs = wrap.querySelectorAll<HTMLButtonElement>('[role=tab]');
+				tabs.forEach((tab) =>
+					tab.addEventListener('click', () => {
+						tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+						wrap.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+					}),
+				);
+			});
+
+			// Map layer chips
+			document.querySelectorAll<HTMLButtonElement>('.chip[data-layer]').forEach((chip) => {
+				chip.addEventListener('click', () => {
+					const on = chip.getAttribute('aria-pressed') !== 'true';
+					chip.setAttribute('aria-pressed', String(on));
+					document.querySelector(`[data-overlay="${chip.dataset.layer}"]`)?.classList.toggle('on', on);
+				});
+			});
+		</script>
 	</body>
 </html>
