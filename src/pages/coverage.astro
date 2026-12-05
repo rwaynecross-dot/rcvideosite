@@ -1,0 +1,86 @@
+---
+import Page from '../layouts/Page.astro';
+import { app } from '../consts';
+
+type Level = 'full' | 'partial' | 'none';
+// Parcel-line coverage by state, as published on landwise-us.com/coverage.
+const states: [string, Level, string?][] = [
+	['Alabama', 'none'], ['Alaska', 'full'], ['Arizona', 'partial'], ['Arkansas', 'full'],
+	['California', 'none'], ['Colorado', 'full'], ['Connecticut', 'full'], ['Delaware', 'full'],
+	['Florida', 'full'], ['Georgia', 'partial', 'City of Johns Creek only'], ['Hawaii', 'none'], ['Idaho', 'none'],
+	['Illinois', 'none'], ['Indiana', 'full'], ['Iowa', 'none'], ['Kansas', 'none'],
+	['Kentucky', 'none'], ['Louisiana', 'partial'], ['Maine', 'none'], ['Maryland', 'partial'],
+	['Massachusetts', 'full'], ['Michigan', 'none'], ['Minnesota', 'full'], ['Mississippi', 'full'],
+	['Missouri', 'partial'], ['Montana', 'none'], ['Nebraska', 'none'], ['Nevada', 'full'],
+	['New Hampshire', 'none'], ['New Jersey', 'full'], ['New Mexico', 'full'], ['New York', 'full'],
+	['North Carolina', 'full'], ['North Dakota', 'full'], ['Ohio', 'full'], ['Oklahoma', 'none'],
+	['Oregon', 'partial'], ['Pennsylvania', 'none'], ['Rhode Island', 'none'], ['South Carolina', 'partial'],
+	['South Dakota', 'none'], ['Tennessee', 'partial'], ['Texas', 'partial'], ['Utah', 'full'],
+	['Vermont', 'full'], ['Virginia', 'none'], ['Washington', 'full'], ['West Virginia', 'full'],
+	['Wisconsin', 'full'], ['Wyoming', 'none'],
+];
+const longLabel = { full: 'Statewide parcel lines', partial: 'Partial parcel coverage', none: 'Parcel lines not yet available' };
+const shortLabel = { full: 'Statewide', partial: 'Partial', none: 'Not yet' };
+const count = (l: Level) => states.filter((s) => s[1] === l).length;
+---
+
+<Page title="Coverage" description="Flood, soil, slope and internet checks in all 50 states. Parcel lines in 31 states. Check your state before you pay.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="eyebrow">Data coverage</p>
+			<h1>Check coverage before you pay</h1>
+			<p class="lede" style="color:var(--forest);font-weight:500">Flood, soil, slope and internet checks in all 50 states. Parcel lines in 31 states.</p>
+			<p class="lede">Soils, slope, elevation, topo maps and county deed and tax links work in every state. Flood zones and wetlands show wherever they're mapped. Parcel lines, owner names, values and sale prices depend on the county, so pick your state and check your county before you pay. Every plan covers the same places.</p>
+
+			<div class="state-picker">
+				<label for="state" class="small muted">Your state</label>
+				<select id="state">
+					<option value="">Choose a state…</option>
+					{states.map(([name, level, note]) => <option value={name}>{name} | {note ?? longLabel[level]}</option>)}
+				</select>
+				<p class="state-result" id="state-result" aria-live="polite">Pick a state to see what's available</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-card bordered-top">
+		<div class="container">
+			<h2 style="font-size:1.75rem">Research tools in all 50 states</h2>
+			<p class="muted" style="margin-top:8px">{count('full')} statewide · {count('partial')} partial · {count('none')} without parcel lines. Based on configured available sources and completed imports, not sources still under review.</p>
+			<div class="legend">
+				<span><span class="badge badge-full">Statewide</span> parcel lines statewide</span>
+				<span><span class="badge badge-partial">Partial</span> some counties</span>
+				<span><span class="badge badge-none">Not yet</span> map tools only</span>
+			</div>
+			<div class="state-grid">
+				{states.map(([name, level, note]) => (
+					<div class="state" data-state={name}>
+						<span>{name}</span>
+						<span class={`badge badge-${level}`}>{note ? 'Johns Creek only' : shortLabel[level]}</span>
+					</div>
+				))}
+			</div>
+			<div class="btn-row" style="margin-top:32px">
+				<a class="btn btn-primary btn-lg" href={app('/counties')}>All covered counties</a>
+				<a class="btn btn-outline btn-lg" href={app('/map')}>Open the map</a>
+			</div>
+		</div>
+	</section>
+
+	<script>
+		const select = document.getElementById('state') as HTMLSelectElement;
+		const result = document.getElementById('state-result')!;
+		select.addEventListener('change', () => {
+			document.querySelectorAll('.state').forEach((el) => el.classList.remove('highlight'));
+			if (!select.value) {
+				result.textContent = "Pick a state to see what's available";
+				return;
+			}
+			const opt = select.selectedOptions[0].textContent!;
+			result.textContent = opt.replace(' | ', ': ');
+			const tile = document.querySelector(`.state[data-state="${select.value}"]`);
+			tile?.classList.add('highlight');
+			tile?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+		});
+	</script>
+</Page>

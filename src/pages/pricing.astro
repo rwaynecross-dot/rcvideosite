@@ -1,0 +1,77 @@
+---
+import Page from '../layouts/Page.astro';
+import { app, CONTACT_EMAIL } from '../consts';
+---
+
+<Page title="Pricing" description="Pay once for one property ($24), or go Pro for $39 a month if you check land every week.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="eyebrow">Pricing</p>
+			<h1>Found land you love? Check it before you make an offer.</h1>
+			<p class="lede">Pay once for one property, or go Pro if you check land every week.</p>
+		</div>
+	</section>
+
+	<section class="section" style="padding-top:0">
+		<div class="container plan-grid">
+			<div class="plan">
+				<p class="eyebrow">For buyers</p>
+				<h2>One Property</h2>
+				<p class="plan-price">$24 <small>one time</small></p>
+				<p class="muted">No subscription. Pay once, keep the report.</p>
+				<ul>
+					<li>Full property report for one parcel</li>
+					<li>Owner and tax info</li>
+					<li>Road access, power line, flood, soil and slope checks</li>
+					<li>Nearby land sales where the county publishes them</li>
+					<li>Downloadable PDF</li>
+				</ul>
+				<div class="plan-foot">
+					<a class="btn btn-primary btn-lg" href={app('/map')}>Check a Property</a>
+					<p class="small muted">Comparing a few? Get 3 reports for $59</p>
+					<a class="small underline" href={app('/sample-report')}>See a sample report</a>
+				</div>
+			</div>
+
+			<div class="plan plan-pro">
+				<p class="eyebrow">For agents and investors</p>
+				<h2>Landwise Pro</h2>
+				<p class="plan-price">$39 <small>per month</small></p>
+				<p class="muted">Cancel anytime.</p>
+				<ul>
+					<li>Unlimited property reports</li>
+					<li>Your logo and contact info on every report</li>
+					<li>Saved properties and lists</li>
+					<li>CSV export</li>
+					<li>Priority support</li>
+				</ul>
+				<div class="plan-foot">
+					<a class="btn btn-accent btn-lg" href={app('/pricing')}>Start Pro</a>
+					<p class="small muted">Secure checkout. You'll make a quick free account first so your reports are saved.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-lg section-card bordered-top">
+		<div class="container faq">
+			<h2>Questions</h2>
+			<details>
+				<summary>What is in a report?</summary>
+				<p>Owner and tax details from the county record, road access, flood, soils, slope, wetlands, power lines and internet checks from public sources, nearby land sales with a price range when enough similar sales are on record, and a PDF you can download. Every answer shows its source and date, and anything the county doesn't publish says Not on record.</p>
+			</details>
+			<details>
+				<summary>Which counties are covered?</summary>
+				<p>Flood, soil, slope and internet checks in all 50 states. Parcel lines and owner records depend on the county, so check yours on the Coverage page before you buy. <a href="/coverage">Check your county.</a></p>
+			</details>
+			<details>
+				<summary>Can I get a refund?</summary>
+				<p>Yes. For a one time report, ask within 7 days if it has major missing data for your parcel. For Landwise Pro, ask for a full refund within 30 days of a monthly payment, no reason needed. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. <a href={app('/refund')}>Refund terms.</a></p>
+			</details>
+			<details>
+				<summary>Can I upgrade to Pro later?</summary>
+				<p>Yes, any time. Reports you already bought stay yours forever, and Pro unlocks every other report while it's active.</p>
+			</details>
+		</div>
+	</section>
+</Page>
