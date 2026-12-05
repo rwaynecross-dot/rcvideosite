@@ -33,7 +33,7 @@ const counties = [
 				county and source.
 			</p>
 			<nav class="footer-links" aria-label="Footer">
-				{links.map(([label, href]) => <a href={app(href)}>{label}</a>)}
+				{links.map(([label, href]) => <a href={['/about'].includes(href) ? href : app(href)}>{label}</a>)}
 				<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 				<span>&copy; Gulf &amp; Ozark Property LLC</span>
 			</nav>

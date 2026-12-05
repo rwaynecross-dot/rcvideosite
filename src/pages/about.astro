@@ -1,0 +1,53 @@
+---
+import Page from '../layouts/Page.astro';
+import { SOCIAL, CONTACT_EMAIL } from '../consts';
+---
+
+<Page title="About" description="Landwise is operated by Gulf & Ozark Property LLC. Land research starts with a parcel, not a sales pitch.">
+	<section class="page-hero">
+		<div class="container">
+			<p class="eyebrow">Gulf &amp; Ozark Property LLC</p>
+			<h1>About Landwise</h1>
+			<p class="lede">Land research starts with a parcel, not a sales pitch. Landwise brings county records, government maps and your research notes into one place.</p>
+		</div>
+	</section>
+
+	<section class="section" style="padding-top:8px">
+		<div class="container two-col prose">
+			<div>
+				<h2>Built by a landowner</h2>
+				<p>Landwise was built by Russell Cross, a former CNN photojournalist and TV news director who owns land in Arkansas and Texas.</p>
+			</div>
+			<div>
+				<h2>The business behind your research</h2>
+				<p>Landwise is operated by Gulf &amp; Ozark Property LLC. Questions about a record, your account or coverage? Contact us directly.</p>
+				<p style="margin-top:16px"><a class="btn btn-primary" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-lg section-alt bordered-top">
+		<div class="container">
+			<div class="section-head"><h2>What we stand behind</h2></div>
+			<ul class="principles">
+				<li><strong>Know what you're looking at.</strong> Parcel details identify the agency and data date where published.</li>
+				<li><strong>Missing means missing.</strong> Unpublished fields say “Not on record.” An unavailable flood result is unknown, not evidence that land is safe.</li>
+				<li><strong>Coverage before payment.</strong> Records vary by county. Every plan covers the same places; upgrading does not add missing records.</li>
+				<li><strong>Research, not a guarantee.</strong> Confirm boundaries, legal access, zoning and suitability with the relevant local professionals and agencies.</li>
+			</ul>
+			<p style="margin-top:24px"><a class="btn btn-outline" href="/coverage">Check county coverage</a></p>
+		</div>
+	</section>
+
+	<section class="section section-card bordered-top">
+		<div class="container">
+			<h2 style="font-size:1.5rem">Landwise channels</h2>
+			<div class="btn-row" style="margin-top:16px">
+				<a class="btn btn-outline btn-sm" href={SOCIAL.facebook} rel="noopener">Facebook</a>
+				<a class="btn btn-outline btn-sm" href={SOCIAL.youtube} rel="noopener">YouTube</a>
+				<a class="btn btn-outline btn-sm" href={SOCIAL.x} rel="noopener">X</a>
+				<a class="btn btn-outline btn-sm" href={SOCIAL.instagram} rel="noopener">Instagram</a>
+			</div>
+		</div>
+	</section>
+</Page>

@@ -5,10 +5,10 @@ const resources = [
 	{ label: 'Land auctions & tax sales', href: app('/auctions') },
 	{ label: 'Bulk Parcel Screener', href: app('/bulk-screening') },
 	{ label: 'Sample report', href: app('/sample-report') },
-	{ label: 'Check coverage', href: app('/coverage') },
+	{ label: 'Check coverage', href: '/coverage' },
 	{ label: 'All covered counties', href: app('/counties') },
 	{ label: 'Land research articles', href: app('/blog') },
-	{ label: 'About Landwise', href: app('/about') },
+	{ label: 'About Landwise', href: '/about' },
 ];
 ---
 
@@ -18,7 +18,7 @@ const resources = [
 		<nav class="main-nav" aria-label="Main">
 			<a href={app('/map')}>Map</a>
 			<a href={app('/home-check')}>Home Check</a>
-			<a href={app('/pricing')}>Pricing</a>
+			<a href={'/pricing'}>Pricing</a>
 			<details class="dropdown">
 				<summary>
 					Resources
@@ -31,7 +31,7 @@ const resources = [
 		</nav>
 		<div class="header-actions">
 			<a href={app('/auth')} class="signin">Sign in</a>
-			<a href={app('/pricing')} class="btn btn-primary">See pricing</a>
+			<a href={'/pricing'} class="btn btn-primary">See pricing</a>
 		</div>
 	</div>
 </header>

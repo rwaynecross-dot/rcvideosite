@@ -608,3 +608,80 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 520px) {
 	.stats, .why-grid, .extras-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Inner pages ---------- */
+.page-hero { padding: 72px 0 40px; }
+.page-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.25rem); max-width: 820px; margin-top: 0.5rem; }
+.page-hero .lede { font-size: 1.125rem; color: var(--muted-foreground); max-width: 680px; margin-top: 1rem; }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.plan {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.plan-pro { background: var(--forest-deep); color: var(--forest-foreground); border-color: var(--forest-deep); }
+.plan-pro h2 { color: var(--forest-foreground); }
+.plan h2 { font-size: 1.75rem; }
+.plan .plan-price { font-family: var(--serif); font-size: 3rem; line-height: 1; color: var(--forest); }
+.plan-pro .plan-price { color: var(--wheat); }
+.plan .plan-price small { font-size: 1rem; font-family: var(--sans); opacity: 0.8; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.plan li { display: flex; gap: 10px; }
+.plan li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+.plan .plan-foot { margin-top: auto; display: grid; gap: 10px; justify-items: start; }
+.plan-pro .muted { color: oklch(85% 0.02 85); }
+.faq { max-width: 760px; }
+.faq h2 { font-size: 2rem; margin-bottom: 1rem; }
+.faq details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 1.0625rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--accent); font-size: 1.25rem; line-height: 1; }
+.faq details[open] summary::after { content: '−'; }
+.faq details p { color: var(--muted-foreground); margin-top: 10px; }
+.faq a { text-decoration: underline; color: var(--forest); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.prose h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+.prose p { color: var(--muted-foreground); font-size: 1.0625rem; }
+.principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.principles li { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; color: var(--muted-foreground); }
+.principles strong { color: var(--foreground); }
+.state-picker { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.state-picker select {
+	font: inherit;
+	padding: 10px 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card);
+	min-width: 260px;
+	color: var(--foreground);
+}
+.state-result { font-weight: 500; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.875rem; color: var(--muted-foreground); margin: 16px 0 24px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.state {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 10px 12px;
+	font-size: 0.875rem;
+	flex-wrap: wrap;
+	transition: box-shadow 0.15s, border-color 0.15s;
+}
+.state.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px oklch(74% 0.14 70 / 0.3); }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge-full { background: var(--forest); color: var(--primary-foreground); }
+.badge-partial { background: oklch(88% 0.09 80); color: var(--accent-foreground); }
+.badge-none { background: var(--muted); color: var(--muted-foreground); border: 1px solid var(--border); }
+@media (max-width: 760px) {
+	.plan-grid, .two-col { grid-template-columns: 1fr; }
+	.plan { padding: 24px; }
+}
